@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La 313 Radio Escolar — Escuela N.° 313 «Rosario Mercedes Simón»</title>
+  <meta name="description" content="Espacio de comunicación escolar creado por estudiantes y docentes de la Escuela N.° 313 Rosario Mercedes Simón de la Provincia de San Luis.">
+  <meta property="og:title" content="La 313 Radio Escolar — Escuela N.° 313 Rosario Mercedes Simón">
+  <meta property="og:description" content="Escuchá La 313 Radio Escolar en vivo por Zeno.FM y YouTube Live, y conocé nuestra grilla de programación.">
+  <meta property="og:image" content="fachada.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts: Montserrat y Poppins (Etapa 4 - M2) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       PALETA INSTITUCIONAL - LA 313 RADIO ESCOLAR (Etapa 4)
+       #1B3A5C (Azul marino) | #C9A227 (Dorado) | #FFFFFF (Blanco) | #EBF2F8 (Gris claro)
+       ========================================================================== */
+    :root {
+      --azul-marino: #1B3A5C;
+      --azul-oscuro: #132C46;
+      --azul-medio: #2A5080;
+      --dorado: #C9A227;
+      --dorado-claro: #E3BE4B;
+      --blanco: #FFFFFF;
+      --gris-claro: #EBF2F8;
+      --texto-oscuro: #1A1A1A;
+      --gris-texto: #4A5568;
+      --rojo-vivo: #CC0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--dorado);
+    }
+
+    /* HEADER CON GRADIENTE INSTITUCIONAL */
+    header {
+      background: linear-gradient(135deg, var(--azul-marino) 0%, var(--azul-medio) 100%);
+      color: var(--blanco);
+      padding: 2rem 1.25rem 1.5rem;
+      text-align: center;
+      border-bottom: 3px solid var(--dorado);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background-color: rgba(201, 162, 39, 0.18);
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: var(--gris-claro);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* NAVEGACIÓN HORIZONTAL RESPONSIVE */
+    nav {
+      background-color: var(--azul-oscuro);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+      padding: 0.75rem 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--dorado);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(201, 162, 39, 0.18);
+      color: var(--blanco);
+    }
+
+    /* CONTENEDORES Y SECCIONES ALTERNAS */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .seccion-oscura {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+    }
+
+    .seccion-clara {
+      background-color: var(--gris-claro);
+      color: var(--texto-oscuro);
+    }
+
+    .seccion-clara h2 {
+      color: var(--azul-marino);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       SECCIÓN EN VIVO: CONMUTADOR DE ESTADOS (POO + SENSOR HORARIO)
+       ========================================================================== */
+    .live-card {
+      background-color: var(--azul-oscuro);
+      border: 2px solid var(--dorado);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      border: 1px dashed rgba(201, 162, 39, 0.45);
+    }
+
+    .demo-bar span {
+      font-size: 0.85rem;
+      color: var(--gris-claro);
+    }
+
+    .demo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-demo {
+      background-color: transparent;
+      color: var(--gris-claro);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-demo.active,
+    .btn-demo:hover {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+      border-color: var(--dorado);
+    }
+
+    /* BOTÓN / INDICADOR EN VIVO CON ANIMACIÓN PULSE */
+    .live-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-en-vivo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--rojo-vivo);
+      color: var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.75rem 1.4rem;
+      border: none;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      animation: pulseVivo 1.6s infinite;
+      cursor: default;
+    }
+
+    .dot-vivo {
+      width: 12px;
+      height: 12px;
+      background-color: var(--blanco);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    @keyframes pulseVivo {
+      0% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.75);
+        transform: scale(1);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(204, 0, 0, 0);
+        transform: scale(1.03);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
+        transform: scale(1);
+      }
+    }
+
+    .programa-activo-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .programa-activo-info p {
+      font-size: 0.92rem;
+      color: var(--gris-claro);
+    }
+
+    /* SELECTOR DE SEÑAL (ZENO.FM / YOUTUBE LIVE) */
+    .stream-tabs {
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--dorado);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--blanco);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .stream-panel {
+      background-color: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .zeno-wrapper iframe {
+      width: 100%;
+      height: 240px;
+      border: none;
+      border-radius: 10px;
+      background-color: #0d1f33;
+    }
+
+    .youtube-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background-color: #000;
+    }
+
+    .youtube-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .stream-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--dorado-claro);
+      transform: translateY(-2px);
+    }
+
+    .btn-link-outline {
+      background-color: transparent;
+      color: var(--dorado);
+      border: 1px solid var(--dorado);
+    }
+
+    .btn-link-outline:hover {
+      background-color: rgba(201, 162, 39, 0.15);
+      color: var(--blanco);
+    }
+
+    /* ESTADO B: FUERA DE AIRE / RESPALDO */
+    .respaldo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .respaldo-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .respaldo-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--dorado);
+    }
+
+    .badge-pausa {
+      display: inline-block;
+      background-color: #4A5568;
+      color: var(--blanco);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       GRILLA DE PROGRAMACIÓN (MOBILE-FIRST: 1 COL -> 2 COL -> 4 COL)
+       ========================================================================== */
+    .grid-programas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-programas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-programas {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card-programa {
+      background-color: var(--blanco);
+      color: var(--texto-oscuro);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(27, 58, 92, 0.12);
+      display: flex;
+      flex-direction: column;
+      border: 2px solid transparent;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .card-programa:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 12px 26px rgba(27, 58, 92, 0.22);
+      background-color: #F8FBFF;
+    }
+
+    .card-programa.en-aire {
+      border-color: var(--rojo-vivo);
+      box-shadow: 0 8px 24px rgba(204, 0, 0, 0.22);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      background-color: var(--azul-marino);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .tag-vivo-card {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: var(--rojo-vivo);
+      color: var(--blanco);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-horario {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      background-color: var(--gris-claro);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+      align-self: flex-start;
+    }
+
+    .card-body h3 {
+      color: var(--azul-marino);
+      font-size: 1.12rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-locutor {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #8A6D14;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--gris-texto);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       GALERÍA VISUAL DE LA RADIO (CSS GRID: 2 COL EN CELULAR, 4 EN ESCRITORIO)
+       ========================================================================== */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 900px) {
+      .galeria-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .galeria-item {
+      background-color: var(--azul-oscuro);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .galeria-img-box {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: #0f243a;
+    }
+
+    .galeria-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .galeria-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .galeria-caption {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--gris-claro);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       QUIÉNES SOMOS
+       ========================================================================== */
+    .quienes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .quienes-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .foto-escuela {
+      width: 100%;
+      border-radius: 12px;
+      border: 3px solid var(--azul-marino);
+      box-shadow: 0 10px 24px rgba(27, 58, 92, 0.18);
+      display: block;
+    }
+
+    .quienes-texto h3 {
+      color: var(--azul-marino);
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .quienes-texto p {
+      margin-bottom: 1rem;
+      color: var(--texto-oscuro);
+      font-size: 0.96rem;
+    }
+
+    .pilares-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin: 1.25rem 0;
+    }
+
+    .pilares-list li {
+      background-color: var(--blanco);
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--dorado);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--azul-oscuro);
+      color: var(--gris-claro);
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      border-top: 3px solid var(--dorado);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--dorado);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin: 0.9rem 0;
+    }
+
+    .footer-links a {
+      color: var(--dorado);
+      text-decoration: none;
+      font-
